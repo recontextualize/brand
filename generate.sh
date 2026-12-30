@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# generate.sh — write each app's installer background from src/ (generate.py)
-# in the pinned renderer, so every machine writes the same bytes. The renderer
+# generate.sh — write every derivative of src/ (generate.py) in the pinned
+# renderer, so every machine writes the same bytes. The renderer
 # (renderer/Dockerfile) is named by what it is made from: pulled from
 # ghcr.io/xynolog/ci-brand where that has it, and built here where it does not.
 # Text is drawn in fonts/ alone: fontconfig is shown fonts/ and refuses the
