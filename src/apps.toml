@@ -3,7 +3,7 @@
 # that name and its entry here differ.
 
 [mac]
-name = "Xynolog"
+name = "Recontextualize"
 
 [electron]
-name = "Xynolog Electron"
+name = "Recontextualize Electron"

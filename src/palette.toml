@@ -1,4 +1,4 @@
-# Xynolog's colours beyond the mark's three. Each is named, never written as a
+# The apps' colours beyond the mark's three. Each is named, never written as a
 # value: blue, cyan and ink are the mark's; white and black are themselves; text
 # is the colour text is drawn in, black on a light background and white on a
 # dark one; yellow, orange, red and grey are the platform's own. Only a theme
@@ -41,7 +41,7 @@ pending = "grey"
 # scheme has. The motivations and the other states are the same in every theme,
 # so no accent is red, orange or yellow, which would make success look like an
 # error, a warning or a highlight. A theme may write its colours as #rrggbb: a
-# scheme published elsewhere names the source they come from, and Xynolog's own
+# scheme published elsewhere names the source they come from, and the apps' own
 # name none.
 
 # macOS's windows and text, with the mark's blue, or its cyan in the dark.
@@ -64,17 +64,17 @@ on_accent = "ink"
 
 # The mark's colours and no others: white and black, ink in the dark, and the
 # accent of the default.
-[themes.xynolog]
-title = "Xynolog"
+[themes.recontextualize]
+title = "Recontextualize"
 
-[themes.xynolog.light]
+[themes.recontextualize.light]
 background = "white"
 sidebar = "white"
 text = "black"
 accent = "blue"
 on_accent = "white"
 
-[themes.xynolog.dark]
+[themes.recontextualize.dark]
 background = "ink"
 sidebar = "black"
 text = "white"

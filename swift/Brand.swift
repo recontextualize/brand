@@ -2,7 +2,7 @@
 import AppKit
 import SwiftUI
 
-/// Xynolog's colours. The mark's edge gradient runs from cyan to blue, on an ink tile.
+/// The apps' colours. The mark's edge gradient runs from cyan to blue, on an ink tile.
 public enum Brand {
   public static let blue = NSColor(srgbRed: 0x26 / 255, green: 0x76 / 255, blue: 0xff / 255, alpha: 1)
   public static let cyan = NSColor(srgbRed: 0x19 / 255, green: 0xe6 / 255, blue: 0xf2 / 255, alpha: 1)
@@ -59,12 +59,12 @@ public enum Brand {
 
   /// The themes, in the order they are offered.
   public enum ThemeName: String, CaseIterable, Codable, Sendable {
-    case `default`, xynolog, solarized, gruvbox, nord, dracula, rustic, victorian, cyberpunk, sepia, botanical
+    case `default`, recontextualize, solarized, gruvbox, nord, dracula, rustic, victorian, cyberpunk, sepia, botanical
 
     public var theme: Theme {
       switch self {
       case .default: Themes.`default`
-      case .xynolog: Themes.xynolog
+      case .recontextualize: Themes.recontextualize
       case .solarized: Themes.solarized
       case .gruvbox: Themes.gruvbox
       case .nord: Themes.nord
@@ -86,8 +86,8 @@ public enum Brand {
       text: .platform,
       accent: NSColor(name: nil) { Brand.isDark($0) ? Brand.cyan : Brand.blue },
       onAccent: NSColor(name: nil) { Brand.isDark($0) ? Brand.ink : NSColor.white })
-    static let xynolog = Theme(
-      name: .xynolog, title: "Xynolog", appearances: .lightAndDark,
+    static let recontextualize = Theme(
+      name: .recontextualize, title: "Recontextualize", appearances: .lightAndDark,
       background: .colour(NSColor(name: nil) { Brand.isDark($0) ? Brand.ink : NSColor.white }),
       sidebar: .colour(NSColor(name: nil) { Brand.isDark($0) ? NSColor.black : NSColor.white }),
       text: .colour(NSColor(name: nil) { Brand.isDark($0) ? NSColor.white : NSColor.black }),

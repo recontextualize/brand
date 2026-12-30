@@ -220,7 +220,7 @@ def write_swift(of_mark, colours, path):
         "import AppKit",
         "import SwiftUI",
         "",
-        "/// Xynolog's colours. The mark's edge gradient runs from cyan to blue, on an ink tile.",
+        "/// The apps' colours. The mark's edge gradient runs from cyan to blue, on an ink tile.",
         "public enum Brand {",
     ]
     for name, value in of_mark.items():

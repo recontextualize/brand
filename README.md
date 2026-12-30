@@ -5,8 +5,9 @@ and their installers' backgrounds. The Mac and Electron apps pin this repository
 as a git submodule at `brand/` and use its files where they are. Neither keeps a
 copy.
 
-The apps are still named Xynolog, and look it. Xynolog's own brand, with its
-favicons, is [xynolog/brand](https://github.com/xynolog/brand).
+The apps are Recontextualize, on the Mac, and Recontextualize Electron. They work in
+Knowledge Bases of Xynolog, the platform, whose own brand, with its favicons, is
+[xynolog/brand](https://github.com/xynolog/brand).
 
 | Path | What it is | Written by |
 |---|---|---|

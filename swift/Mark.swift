@@ -29,7 +29,7 @@ extension Brand {
       return true
     }
     image.isTemplate = true
-    image.accessibilityDescription = "Xynolog"
+    image.accessibilityDescription = "Recontextualize"
     return image
   }
 }
