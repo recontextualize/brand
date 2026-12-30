@@ -10,6 +10,9 @@ official product with which they are distributed. This permission does not allow
 standalone use or distribution, modification, or creation of derivative works.
 "Recontextualize" and the mark are trademarks of Adam Pingel.
 
+One exception: anyone may use the colour values in src/palette.toml and
+src/mark.svg.
+
 fonts/ holds Orbitron, Copyright 2018 The Orbitron Project Authors
 (https://github.com/theleagueof/orbitron), and Inter, Copyright (c) 2016 The
 Inter Project Authors (https://github.com/rsms/inter), each licensed under the
