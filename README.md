@@ -1,13 +1,11 @@
 # brand
 
 The desktop apps' brand: their mark and colours, the pictures made from the mark,
-and their installers' backgrounds. The Mac and Electron apps pin this repository
-as a git submodule at `brand/` and use its files where they are. Neither keeps a
-copy. It holds no code: the scripts that make the pictures are
+and their installers' backgrounds. An app pins this repository as a git submodule
+at `brand/` and uses its files where they are, keeping no copy. It holds no code: the scripts that make the pictures are
 [app-tools](https://github.com/recontextualize/app-tools).
 
-The apps are Recontextualize, on the Mac, and Recontextualize Electron. They work in
-Knowledge Bases of Xynolog, the platform, whose own brand, with its favicons, is
+Recontextualize works in Knowledge Bases of Xynolog, the platform, whose own brand, with its favicons, is
 [xynolog/brand](https://github.com/xynolog/brand).
 
 | Path | What it is | Written by |
