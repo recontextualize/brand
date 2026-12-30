@@ -1,9 +1,10 @@
 # brand
 
-The desktop apps' brand: their mark and colours, the icons made from the mark,
+The desktop apps' brand: their mark and colours, the pictures made from the mark,
 and their installers' backgrounds. The Mac and Electron apps pin this repository
 as a git submodule at `brand/` and use its files where they are. Neither keeps a
-copy.
+copy. It holds no code: the scripts that make the pictures are
+[app-tools](https://github.com/recontextualize/app-tools).
 
 The apps are Recontextualize, on the Mac, and Recontextualize Electron. They work in
 Knowledge Bases of Xynolog, the platform, whose own brand, with its favicons, is
@@ -16,7 +17,7 @@ Knowledge Bases of Xynolog, the platform, whose own brand, with its favicons, is
 | `src/installer-background.svg` | The macOS installer's background, 760 × 560 points: a template, in which `$app` stands for an app's name and `$blue`, `$cyan`, `$ink`, `$white` and `$black` for the colours, which it never writes as values. Each text names its `font-family` and `font-weight`, and a font in `fonts/` must have that family at that weight | Hand |
 | `src/apps.toml` | The desktop apps, each keyed in lowercase letters, by the name it gives itself. Each app's own tests fail when the name it is built with and its entry here differ | Hand |
 | `app-icon/` | The desktop app icon on Apple's 824-in-1024 grid: `app-icon.svg`, `icon.png` (1024 px), `icon.icns` and `icon.ico` | `generate.sh` |
-| `swift/` | The colours and the menu bar's mark for Swift: `Brand.swift`, a `public enum Brand` of `NSColor`s (`blue`, `cyan`, `ink`, each motivation's `app` and `picture` colours under `Motivation`, and each state under `Status`), the themes as `Brand.ThemeName`, each of whose `theme` is a `Brand.Theme`, and the states as SwiftUI `Color`s; and `Mark.swift`, whose `Brand.markTemplate(side:)` draws what the mark draws on its tile, without the tile or its colours, as a template `NSImage` cropped to the drawing, for a menu bar. It holds nothing else, so a SwiftPM target can take it as its `path` | `generate.sh` |
+| `menu-bar/` | `mark.svg`: what the mark draws on its tile, in black, without the tile, on a square that just fits it. For a menu bar, or anything else that gives the picture its own colour | `generate.sh` |
 | `installer-background/` | Each app's installer background, `mac.tiff` and so on by its key in `src/apps.toml`: one TIFF holding the picture at 1x, at 72 pixels to the inch, and at 2x, at 144, of which macOS draws the one its screen takes | `generate.sh` |
 | `fonts/` | Orbitron, the wordmark's typeface, as `Orbitron[wght].ttf`, and Inter, every other text's on the installer's background, as `InterVariable.ttf`, each with its SIL Open Font License | Upstream |
 
@@ -27,25 +28,21 @@ All of it except `fonts/` is all rights reserved (`LICENSE`).
 Edit `src/mark.svg`, keeping its `0 0 64 64` viewBox, its `<title>`, its
 `<rect id="tile">` with a `#rrggbb` fill (ink), and its `edge` gradient's two
 stops, cyan then blue, each with a `#rrggbb` stop-color. What it draws on the
-tile is `<path>`s and `<circle>`s, so that `generate.py` can write it as Swift:
-each path a line with `fill="none"`, round ends and corners, and a `d` of `M`,
+tile is `<path>`s and `<circle>`s, so that `artwork.py` can tell how far it
+reaches: each path a line with `fill="none"`, round ends and corners, and a `d` of `M`,
 `L`, `H` and `V` only, and each circle filled. To change any other colour, edit
 `src/palette.toml`. To change the installer's background, edit
 `src/installer-background.svg`; to name an app again, or add one, edit
-`src/apps.toml`. Then write the derivatives again:
+`src/apps.toml`. Then write the pictures again:
 
 ```bash
-./generate.sh
+bash app-tools/generate.sh artwork .
 ```
 
-It runs `generate.py` with `rsvg-convert` in `renderer/Dockerfile`'s image, under
-Apple `container`, Docker or Podman (`build-tools/container-runtime.sh`). That
-image is a Debian one pinned by digest, with packages from the Debian snapshot it
-was built from. It is pulled from `ghcr.io/xynolog/ci-brand` where that has it,
-and built here where it does not (`ci-images.json`, `build-tools/ci-images.py`).
-Text is drawn in `fonts/` alone: fontconfig is shown `fonts/` and refuses the
-fonts the image's packages bring, and `generate.py` stops if it offers any other
-font, or a text asks for a family or weight no font in `fonts/` has, rather than
-let another font stand in. It writes `app-icon/`, `swift/` and
-`installer-background/` whole. Commit them with the source. An app takes the new
-artwork by moving its `brand` pin.
+That writes `app-icon/`, `menu-bar/` and `installer-background/` whole. Commit
+them with the source. It also refuses a palette no app could take. app-tools says
+how it draws; it runs in a container, which `build-tools/` picks.
+
+An app takes new artwork by moving its `brand` pin. The Mac app keeps the colours
+as Swift, which it writes from `src/mark.svg` and `src/palette.toml` with
+app-tools, and its tests fail until it has written them again.
