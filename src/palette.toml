@@ -1,8 +1,19 @@
-# The apps' colours beyond the mark's three. Each is named, never written as a
-# value: blue, cyan and ink are the mark's; white and black are themselves; text
-# is the colour text is drawn in, black on a light background and white on a
-# dark one; yellow, orange, red and grey are the platform's own. Only a theme
-# below writes values of its own.
+# The apps' colours beyond the mark's two greys. The apps' own are written here;
+# the motivations and states below name them, or white and black, or text, the
+# colour text is drawn in, black on a light background and white on a dark one,
+# or yellow, orange, red and grey, the platform's own. Besides these, only the
+# wordmark and a theme write values.
+[colours]
+blue = "#2676ff"
+cyan = "#19e6f2"
+ink = "#080d19"
+
+# The wordmark's one gradient, from its first letter to its last, on a light
+# background and a dark one. It starts in a colour of the mark's, by name: its
+# tile's, or its lines'.
+[wordmark]
+light = {start = "tile", end = "#7a7a7a"}
+dark = {start = "line", end = "#8c8c8c"}
 
 # What an annotation is for, by its W3C motivation: in the app, and on a
 # picture, whose own colours are behind it.
@@ -44,7 +55,7 @@ pending = "grey"
 # scheme published elsewhere names the source they come from, and the apps' own
 # name none.
 
-# macOS's windows and text, with the mark's blue, or its cyan in the dark.
+# macOS's windows and text, with blue, or cyan in the dark.
 [themes.default]
 title = "Default"
 
@@ -62,7 +73,7 @@ text = "platform"
 accent = "cyan"
 on_accent = "ink"
 
-# The mark's colours and no others: white and black, ink in the dark, and the
+# The apps' own colours and no others: white and black, ink in the dark, and the
 # accent of the default.
 [themes.recontextualize]
 title = "Recontextualize"
