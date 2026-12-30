@@ -17,6 +17,7 @@ Knowledge Bases of Xynolog, the platform, whose own brand, with its favicons, is
 | `src/installer-background.svg` | The macOS installer's background, 760 × 560 points: a template, in which `$app` stands for an app's name `$mark` for the mark's lines, and `$tile`, `$line`, `$wordmark_start`, `$wordmark_end`, `$white`, `$black` and the apps' own for the colours, which it never writes as values. Each text names its `font-family` and `font-weight`, and a font in `fonts/` must have that family at that weight | Hand |
 | `src/apps.toml` | The desktop apps, each keyed in lowercase letters, by the name it gives itself. Each app's own tests fail when the name it is built with and its entry here differ | Hand |
 | `app-icon/` | The desktop app icon on Apple's 824-in-1024 grid: `app-icon.svg`, `icon.png` (1024 px), `icon.icns` and `icon.ico` | `generate.sh` |
+| `avatar/` | `avatar.png`, 1024 px: the mark with its tile filling the square, for a site that rounds a picture's corners itself, as GitHub does. It is the organization's picture there, uploaded by hand | `generate.sh` |
 | `menu-bar/` | `mark.svg`: the mark's lines in black, dimmed as the mark dims them, without the tile, on a square that just fits them. For a menu bar, or anything else that gives the picture its own colour | `generate.sh` |
 | `installer-background/` | Each app's installer background, `mac.tiff` and so on by its key in `src/apps.toml`: one TIFF holding the picture at 1x, at 72 pixels to the inch, and at 2x, at 144, of which macOS draws the one its screen takes | `generate.sh` |
 | `fonts/` | Orbitron, the wordmark's typeface, as `Orbitron[wght].ttf`, and Inter, every other text's on the installer's background, as `InterVariable.ttf`, each with its SIL Open Font License | Upstream |
@@ -39,7 +40,7 @@ Every one has the same `#rrggbb` stroke, and one that is dimmed a
 bash app-tools/generate.sh artwork .
 ```
 
-That writes `app-icon/`, `menu-bar/` and `installer-background/` whole. Commit
+That writes `app-icon/`, `avatar/`, `menu-bar/` and `installer-background/` whole. Commit
 them with the source. It also refuses a palette no app could take. app-tools says
 how it draws; it runs in a container, which `build-tools/` picks.
 
